@@ -2,69 +2,78 @@
 
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jeniferGoncalvesDaSilvaDev/computational_neuroscience_classes_self_study/blob/main/computational_neuroscience_classes_self_study.ipynb)
 
-Notebook de estudo em neurociência computacional com experimentos práticos de álgebra linear e análise de atividade neuronal. O material é apresentado em português e foi desenvolvido para ser executado no Google Colab ou em Jupyter Notebook.
+Notebook de estudo em neurociência computacional com experimentos práticos de álgebra linear, modelagem estatística e simulação de atividade neuronal. Todo o material está em português e pode ser executado no Google Colab ou em Jupyter Notebook.
 
-## Conteúdo
+## Conteúdos abordados
 
-### Álgebra linear aplicada a tuning curves
+### Álgebra linear aplicada a curvas de sintonia
 
-- Modelagem de curvas de sintonia de 8 neurônios em 16 direções de movimento.
-- Verificação da independência linear de uma população neural.
-- Implementação manual de Gram-Schmidt para encontrar uma base ortonormal.
-- Comparação com o método QR do NumPy.
-- Projeção de sinais ruidosos no subespaço gerado pelas curvas de sintonia.
-- Avaliação do ruído com RMSE, rugosidade, altura e posição do pico.
-- Comparação da projeção com filtros circulantes e média móvel.
-- Simulação de ruído gaussiano, contagem Poisson e contagem binomial.
-- Efeito do número de neurônios na redução de ruído.
+- Modelagem de 8 curvas de sintonia em 16 direções de movimento, usando o modelo cosseno de Georgopoulos.
+- Cálculo do posto da matriz das curvas de sintonia e interpretação do subespaço neural.
+- Implementação manual de Gram-Schmidt para obter uma base ortonormal.
+- Comparação da base obtida com a decomposição QR do NumPy.
+- Projeção ortogonal de sinais com ruído sobre o subespaço gerado pelas curvas de sintonia.
+- Avaliação da projeção por RMSE, comprimento de arco, altura e posição do pico.
+- Comparação da projeção com uma média móvel circular de três neurônios.
+- Análise da matriz de projeção como filtro circulante por meio da FFT.
+- Simulação de ruído gaussiano, contagens Poisson e contagens binomiais.
+- Investigação do efeito do número de neurônios na redução da potência do ruído.
 
 ### Análise dos disparos neuronais
 
-- Download de um conjunto de dados público com os tempos de disparo de 734 neurônios.
-- Visualização da distribuição do número total de disparos por neurônio.
-- Cálculo de média, mediana, assimetria e curtose.
-- Cálculo e análise dos intervalos entre picos, ou ISI (*Inter-Spike Interval*).
-- Ajuste de distribuições exponencial e gama aos ISIs.
-- Ajuste dos parâmetros gama para toda a população.
-- Restrição dos disparos a um intervalo temporal específico.
-- Construção de gráficos de tipo raster.
-- Comparação interativa de funções exponencial, inversa e linear.
+- Download automático de um conjunto público com os tempos de disparo de 734 neurônios.
+- Inspeção da estrutura dos dados e do número total de disparos por neurônio.
+- Cálculo de média, mediana, desvio padrão, assimetria e curtose.
+- Construção e análise dos histogramas de disparos e ISI (*Inter-Spike Interval*).
+- Ajuste de distribuições exponencial e gama aos intervalos entre disparos.
+- Estimativa, para toda a população, dos parâmetros gama e das taxas de disparo equivalentes.
+- Restrição dos dados a um intervalo temporal e cálculo da fração de disparos nesse intervalo.
+- Construção de gráficos raster para neurônios individuais e para grupos da população.
+
+### Modelos de neurônio e comparações
+
+- Simulação de um neurônio do tipo integrate-and-fire linear.
+- Simulação de um modelo LIF com entradas excitatórias e inibitórias.
+- Ajuste dos períodos refratários absolutos da população por uma distribuição gama.
+- Comparação das taxas de disparo obtidas pelo modelo LIF e pelo modelo gama.
+- Correlações de Pearson, Spearman e Kendall entre as características estimadas da população.
+- Interface interativa com controles de Matplotlib/ipywidgets.
 
 ## Arquivos
 
 | Arquivo | Descrição |
 | --- | --- |
-| [`computational_neuroscience_classes_self_study.ipynb`](computational_neuroscience_classes_self_study.ipynb) | Notebook principal com os experimentos e visualizações |
+| [`computational_neuroscience_classes_self_study.ipynb`](computational_neuroscience_classes_self_study.ipynb) | Notebook principal com as análises, simulações e visualizações |
 | [`LICENSE`](LICENSE) | Licença MIT |
 
 ## Como executar
 
 ### Google Colab
 
-Use o botão **Abrir no Colab** no início deste documento. Execute as células na ordem; o notebook baixa automaticamente o conjunto de dados necessário.
+Use o botão **Abrir no Colab** no início deste documento. Execute as células na ordem, pois algumas análises reutilizam variáveis criadas nas células anteriores. O notebook baixa automaticamente o conjunto de dados necessário.
 
 ### Ambiente local
 
-Requisitos sugeridos:
+Requisitos:
 
 - Python 3.9 ou superior
 - Jupyter Notebook ou JupyterLab
 
-Crie um ambiente virtual e instale as dependências:
+O projeto não inclui um arquivo `requirements.txt`. Crie um ambiente virtual e instale as principais dependências diretamente:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install jupyter numpy scipy matplotlib requests ipywidgets
+python -m pip install jupyter numpy scipy matplotlib requests ipywidgets
 ```
 
-As células relacionadas ao Colab também podem instalar os pacotes auxiliares:
+Para usar os recursos auxiliares específicos do Colab:
 
 ```python
-pip install vibecheck datatops
+%pip install vibecheck datatops
 ```
 
-Inicie o Jupyter e abra o notebook:
+Inicie o Jupyter:
 
 ```bash
 jupyter notebook computational_neuroscience_classes_self_study.ipynb
@@ -80,17 +89,18 @@ https://osf.io/sy5xt/download
 
 Os dados são carregados como um vetor onde cada elemento contém os tempos de disparo de um neurônio.
 
-## Dependências principais
+## Dependências do notebook
 
-- **NumPy:** álgebra linear, arrays e simulações
-- **SciPy:** assimetria, curtose e ajuste da distribuição gama
-- **Matplotlib:** histogramas, gráficos raster e curvas
-- **Requests:** download dos dados
-- **ipywidgets:** controles interativos no notebook
+- **NumPy:** arrays, álgebra linear, FFT e geração de amostras aleatórias
+- **SciPy:** estatísticas, ajustes gama/exponencial e distribuições de contagem
+- **Matplotlib:** histogramas, gráficos raster, curvas e visualizações interativas
+- **Requests:** download do conjunto de dados
+- **ipywidgets:** recursos interativos no notebook
+- **vibecheck/datatops:** ferramentas auxiliares usadas em células específicas do Colab
 
 ## Objetivos de aprendizagem
 
-Este projeto demonstra como conceitos matemáticos podem ser usados para representar, comparar e filtrar respostas neuronais. Também mostra como os ISIs podem ser modelados por distribuições estatísticas e como visualizações ajudam a interpretar padrões em uma população de neurônios.
+Este projeto conecta álgebra linear, estatística e neurofisiologia: demonstra como representar populações neurais em subespaços, filtrar respostas ruidosas e caracterizar disparos por distribuições estatísticas. Também mostra como diferentes modelos geram diferentes previsões de taxas e intervalos inter-disparos.
 
 ## Licença
 
