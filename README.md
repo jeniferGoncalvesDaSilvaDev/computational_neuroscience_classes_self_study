@@ -2,105 +2,156 @@
 
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jeniferGoncalvesDaSilvaDev/computational_neuroscience_classes_self_study/blob/main/computational_neuroscience_classes_self_study.ipynb)
 
-Notebook de estudo em neurociência computacional com experimentos práticos de álgebra linear, modelagem estatística e simulação de atividade neuronal. Todo o material está em português e pode ser executado no Google Colab ou em Jupyter Notebook.
+Este repositório reúne estudos práticos de neurociência computacional em um único notebook Jupyter. Todo o conteúdo está em português e combina teoria, código e gráficos interativos.
 
-## Conteúdos abordados
+O objetivo é aprender de forma aplicada:
 
-### Álgebra linear aplicada a curvas de sintonia
+- como curvas de resposta neuronal podem ser analisadas com álgebra linear;
+- como organizar e interpretar registros de disparos;
+- como intervalos entre disparos podem ser descritos por distribuições estatísticas;
+- como simular neurônios com modelos simples;
+- como comparar modelos e interpretar entropia e probabilidade.
 
-- Modelagem de 8 curvas de sintonia em 16 direções de movimento, usando o modelo cosseno de Georgopoulos.
-- Cálculo do posto da matriz das curvas de sintonia e interpretação do subespaço neural.
-- Implementação manual de Gram-Schmidt para obter uma base ortonormal.
-- Comparação da base obtida com a decomposição QR do NumPy.
-- Projeção ortogonal de sinais com ruído sobre o subespaço gerado pelas curvas de sintonia.
-- Avaliação da projeção por RMSE, comprimento de arco, altura e posição do pico.
-- Comparação da projeção com uma média móvel circular de três neurônios.
-- Análise da matriz de projeção como filtro circulante por meio da FFT.
-- Simulação de ruído gaussiano, contagens Poisson e contagens binomiais.
-- Investigação do efeito do número de neurônios na redução da potência do ruído.
+## Conteúdo do notebook
 
-### Análise dos disparos neuronais
+### 1. Álgebra linear aplicada a neurônios
 
-- Download automático de um conjunto público com os tempos de disparo de 734 neurônios.
-- Inspeção da estrutura dos dados e do número total de disparos por neurônio.
-- Cálculo de média, mediana, desvio padrão, assimetria e curtose.
-- Construção e análise dos histogramas de disparos e ISI (*Inter-Spike Interval*).
-- Ajuste de distribuições exponencial e gama aos intervalos entre disparos.
-- Estimativa, para toda a população, dos parâmetros gama e das taxas de disparo equivalentes.
-- Restrição dos dados a um intervalo temporal e cálculo da fração de disparos nesse intervalo.
-- Construção de gráficos raster para neurônios individuais e para grupos da população.
+O notebook cria 8 curvas de sintonia artificiais em 16 direções de movimento. Cada curva representa a taxa de disparo de um neurônio em uma direção, seguindo um modelo cosseno.
 
-### Modelos de neurônio e comparações
+Você verá:
 
-- Simulação de um neurônio do tipo integrate-and-fire linear.
-- Simulação de um modelo LIF com entradas excitatórias e inibitórias.
-- Ajuste dos períodos refratários absolutos da população por uma distribuição gama.
-- Comparação das taxas de disparo obtidas pelo modelo LIF e pelo modelo gama.
-- Correlações de Pearson, Spearman e Kendall entre as características estimadas da população.
-- Interface interativa com controles de Matplotlib/ipywidgets.
+- cálculo do posto da matriz de curvas de sintonia;
+- a explicação de por que 8 neurônios podem ocupar apenas 3 dimensões;
+- implementação manual do processo de Gram-Schmidt;
+- comparação com a decomposição QR do NumPy;
+- projeção de sinais ruidosos sobre o subespaço neuronal;
+- comparação dos resultados por RMSE, rugosidade, altura e posição do pico;
+- análise da projeção como matriz circulante e comparação com uma média móvel;
+- simulação de ruído gaussiano, Poisson e binomial;
+- efeito do número de neurônios na redução do ruído.
+
+### 2. Dados reais de atividade neuronal
+
+O notebook baixa automaticamente um conjunto público com a atividade de 734 neurônios. Os tempos de disparo são representados como vetores: cada posição indica o instante, em segundos, em que um neurônio disparou.
+
+Você verá:
+
+- estrutura e tamanho dos dados;
+- quantidade total de disparos por neurônio;
+- média, mediana, desvio padrão, assimetria e curtose;
+- histogramas da população;
+- intervalos entre disparos (ISI);
+- ajuste de distribuições exponencial e gama;
+- gráficos raster de neurônios individuais e da população.
+
+### 3. Modelos de neurônios
+
+O notebook implementa modelos progressivamente mais completos:
+
+- neurônio linear *integrate-and-fire*;
+- modelo *Leaky Integrate-and-Fire* (LIF);
+- entradas excitatórias e inibitórias;
+- períodos refratários ajustados pela distribuição gama;
+- comparação entre taxas de disparo do modelo LIF e da população real;
+- entropia de distribuições de probabilidade;
+- demonstração Bayesiana interativa baseada em ISI e período refratário.
+
+O notebook também inclui controles interativos com `ipywidgets` e visualizações com Matplotlib.
 
 ## Arquivos
 
-| Arquivo | Descrição |
+| Arquivo | Para que serve |
 | --- | --- |
-| [`computational_neuroscience_classes_self_study.ipynb`](computational_neuroscience_classes_self_study.ipynb) | Notebook principal com as análises, simulações e visualizações |
+| [`computational_neuroscience_classes_self_study.ipynb`](computational_neuroscience_classes_self_study.ipynb) | Notebook principal com aulas, códigos, simulações e gráficos |
 | [`LICENSE`](LICENSE) | Licença MIT |
+| [`README.md`](README.md) | Guia rápido do projeto |
 
 ## Como executar
 
-### Google Colab
+### Opção recomendada: Google Colab
 
-Use o botão **Abrir no Colab** no início deste documento. Execute as células na ordem, pois algumas análises reutilizam variáveis criadas nas células anteriores. O notebook baixa automaticamente o conjunto de dados necessário.
+Use o botão **Abrir no Colab** no topo desta página. Depois:
 
-### Ambiente local
+1. Faça uma cópia ou abra o notebook.
+2. Execute uma célula por vez, na ordem.
+3. Aguarde a instalação das dependências específicas do Colab, quando solicitada.
+4. O conjunto de dados é baixado automaticamente pelo notebook.
+
+Algumas células dependem de variáveis criadas nas células anteriores, por isso não é recomendado executar somente uma célula isolada sem ter preparado o ambiente.
+
+### Opção local: Jupyter
 
 Requisitos:
 
-- Python 3.9 ou superior
-- Jupyter Notebook ou JupyterLab
+- Python 3.9 ou superior;
+- Jupyter Notebook ou JupyterLab.
 
-O projeto não inclui um arquivo `requirements.txt`. Crie um ambiente virtual e instale as principais dependências diretamente:
+No terminal:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+python -m pip install --upgrade pip
 python -m pip install jupyter numpy scipy matplotlib requests ipywidgets
+jupyter notebook computational_neuroscience_classes_self_study.ipynb
 ```
 
-Para usar os recursos auxiliares específicos do Colab:
+No Windows, ative o ambiente virtual com:
+
+```bash
+.venv\Scripts\activate
+```
+
+Para executar no Jupyter os exemplos específicos do Colab:
 
 ```python
 %pip install vibecheck datatops
 ```
 
-Inicie o Jupyter:
+## Caminho sugerido de estudo
 
-```bash
-jupyter notebook computational_neuroscience_classes_self_study.ipynb
-```
+Para iniciantes, execute o notebook nesta ordem:
 
-## Dados
+1. Entenda as curvas de sintonia e a matriz das respostas.
+2. Observe como o posto e o Gram-Schmidt reduzem um conjunto a uma base.
+3. Compare os sinais originais, ruidosos e projetados.
+4. Baixe e inspecione o conjunto de dados de disparos.
+5. Compare histogramas, estatísticas e intervalos entre disparos.
+6. Ajuste distribuições exponencial e gama.
+7. Experimente o modelo linear e o modelo LIF.
+8. Compare os modelos e explore as visualizações interativas.
 
-O notebook obtém os tempos de disparo a partir de:
+## Dependências principais
+
+| Biblioteca | Uso no projeto |
+| --- | --- |
+| **NumPy** | Arrays, álgebra linear, FFT e geração aleatória |
+| **SciPy** | Estatísticas e ajustes de distribuições |
+| **Matplotlib** | Histogramas, gráficos raster e simulações |
+| **Requests** | Download do conjunto de dados |
+| **ipywidgets** | Controles interativos no notebook |
+| **vibecheck / datatops** | Recursos auxiliares disponíveis em células do Colab |
+
+## Origem dos dados
+
+Os tempos de disparo são obtidos automaticamente a partir de:
 
 ```text
 https://osf.io/sy5xt/download
 ```
 
-Os dados são carregados como um vetor onde cada elemento contém os tempos de disparo de um neurônio.
+Nenhum arquivo de dados precisa ser baixado manualmente.
 
-## Dependências do notebook
+## Conceitos básicos
 
-- **NumPy:** arrays, álgebra linear, FFT e geração de amostras aleatórias
-- **SciPy:** estatísticas, ajustes gama/exponencial e distribuições de contagem
-- **Matplotlib:** histogramas, gráficos raster, curvas e visualizações interativas
-- **Requests:** download do conjunto de dados
-- **ipywidgets:** recursos interativos no notebook
-- **vibecheck/datatops:** ferramentas auxiliares usadas em células específicas do Colab
-
-## Objetivos de aprendizagem
-
-Este projeto conecta álgebra linear, estatística e neurofisiologia: demonstra como representar populações neurais em subespaços, filtrar respostas ruidosas e caracterizar disparos por distribuições estatísticas. Também mostra como diferentes modelos geram diferentes previsões de taxas e intervalos inter-disparos.
+- **Curva de sintonia:** resposta média de um neurônio conforme varia uma característica do estímulo.
+- **Gram-Schmidt:** método para construir vetores ortogonais a partir de um conjunto de vetores.
+- **Posto:** número de direções independentes presentes em uma matriz.
+- **ISI:** intervalo de tempo entre dois disparos consecutivos.
+- **Poisson:** modelo comum para eventos que acontecem ao acaso em uma taxa média.
+- **LIF:** modelo que acumula entradas elétricas e gera um disparo quando um limiar é alcançado.
+- **Período refratário:** intervalo após um disparo em que o neurônio demora para voltar ao estado inicial.
+- **Entropia:** medida da incerteza ou quantidade de informação de uma distribuição.
 
 ## Licença
 
